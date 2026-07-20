@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Pedagógico intercultural: Entre tramas y territorios, voces que viven</title>
+
+    <!-- ==================== BOOTSTRAP 5.3 CDN ==================== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- ==================== BOOTSTRAP ICONS CDN ==================== -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- ==================== ESTILOS PERSONALIZADOS ==================== -->
+    <style>
+        :root {
+            --color-crema: #FEFAE0;
+            --color-tierra: #8B5E3C;
+            --color-dorado: #C9A227;
+            --color-naranja: #E07A5F;
+            --color-verde: #2D6A4F;
+            --color-marron-oscuro: #3D2C2E;
+            --color-beige: #F5E6D3;
+            --color-rojo-tierra: #BC6C25;
+            --color-verde-claro: #A7C957;
+            --color-blanco-roto: #FFFAF0;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-blanco-roto);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            padding-top: 70px;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background: linear-gradient(135deg, var(--color-marron-oscuro) 0%, #5C3A2E 100%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .navbar .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--color-dorado) !important;
+            letter-spacing: 1px;
+            white-space: normal;
+            max-width: 250px;
+        }
+        .navbar .nav-link {
+            color: var(--color-beige) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .navbar .nav-link:hover {
+            color: var(--color-dorado) !important;
+            background-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+        .navbar .nav-link.active {
+            color: var(--color-dorado) !important;
+            background-color: rgba(201, 162, 39, 0.15);
+            font-weight: 700;
+        }
+        .offcanvas {
+            background-color: var(--color-marron-oscuro);
+        }
+        .offcanvas .nav-link {
+            color: var(--color-beige) !important;
+        }
+        .offcanvas .nav-link:hover {
+            color: var(--color-dorado) !important;
+        }
+        .offcanvas-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .offcanvas-title {
+            color: var(--color-dorado);
+            font-weight: 700;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero-section {
+            background: linear-gradient(180deg,
+                    rgba(61, 44, 46, 0.75) 0%,
+                    rgba(139, 94, 60, 0.65) 100%),
+                url('img/principal.jpeg') center/cover no-repeat;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.6);
+            letter-spacing: 2px;
+            color: var(--color-dorado);
+        }
+        .hero-section p {
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .hero-section .btn-hero {
+            background-color: var(--color-dorado);
+            color: var(--color-marron-oscuro);
+            font-weight: 700;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+        }
+        .hero-section .btn-hero:hover {
+            background-color: #e0b830;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(201, 162, 39, 0.5);
+        }
+
+        /* ========== SECCIONES GENERALES ========== */
+        .section-block {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .section-block:nth-child(odd) {
+            background-color: #fff;
+        }
+        .section-block:nth-child(even) {
+            background-color: var(--color-beige);
+        }
+        .section-title {
+            font-weight: 700;
+            color: var(--color-marron-oscuro);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            font-size: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--color-dorado);
+            border-radius: 2px;
+        }
+        .section-title.text-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .img-placeholder {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        /* Estilo para imágenes que no deben recortarse */
+        .img-contain {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            background-color: #f5f5f5;
+        }
+        /* Estilo específico para la imagen del mapa de ubicación */
+        .img-mapa-ubicacion {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            background-color: #f0f0f0;
+        }
+        /* Estilo para videos */
+        .video-placeholder {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            background-color: #000;
+        }
+        /* Estilo especial para el video del podcast */
+        .video-podcast {
+            width: 100%;
+            max-height: 500px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            background-color: #000;
+        }
+        .text-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        /* ========== CARDS PARA SECCIONES ESPECIALES ========== */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            background: #fff;
+            height: 100%;
+        }
+        .card-custom:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+        }
+        .card-custom .card-img-top {
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-custom .card-body {
+            padding: 20px;
+        }
+        .card-custom .card-title {
+            color: var(--color-marron-oscuro);
+            font-weight: 700;
+        }
+
+        /* ========== ACORDEÓN PARA RELATOS/ANÉCDOTAS ========== */
+        .accordion-button:not(.collapsed) {
+            background-color: var(--color-dorado);
+            color: #fff;
+            font-weight: 700;
+        }
+        .accordion-button:focus {
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.4);
+        }
+
+        /* ========== BOTÓN VOLVER ARRIBA ========== */
+        .btn-volver-arriba {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background-color: var(--color-dorado);
+            color: var(--color-marron-oscuro);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .btn-volver-arriba.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .btn-volver-arriba:hover {
+            background-color: #e0b830;
+            transform: scale(1.1);
+        }
+
+        /* ========== REPRODUCTOR DE PODCAST ========== */
+        .podcast-container {
+            background: linear-gradient(135deg, #2D2D2D 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+        .podcast-container .podcast-title {
+            color: var(--color-dorado);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .podcast-container video {
+            border-radius: 10px;
+            width: 100%;
+            max-height: 450px;
+        }
+        .podcast-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        /* ========== ESTILOS PARA LA SECCIÓN PODCAST ========== */
+        .video-podcast {
+            max-height: 350px;
+            background-color: #000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .podcast-card:hover .video-podcast {
+            transform: scale(1.01);
+        }
+        .podcast-card {
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .podcast-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+            transform: translateY(-3px);
+        }
+
+                /* Estilo para videos de danza */
+        .video-danza-container {
+            background: linear-gradient(135deg, #3D2C2E 0%, #5C3A2E 100%);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            height: 100%;
+        }
+        .video-danza-title {
+            color: var(--color-dorado);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .video-danza {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            background-color: #000;
+        }
+
+        
+
+        /* ========== ANÉCDOTAS ========== */
+        .anecdota-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            background: #fff;
+            height: 100%;
+            padding: 25px;
+            border-left: 5px solid var(--color-dorado);
+        }
+        .anecdota-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+        }
+        .anecdota-icon {
+            font-size: 2.5rem;
+            color: var(--color-dorado);
+            margin-bottom: 15px;
+        }
+        .anecdota-text {
+            font-style: italic;
+            color: #555;
+            line-height: 1.7;
+        }
+        .anecdota-author {
+            font-weight: 700;
+            color: var(--color-marron-oscuro);
+            margin-top: 15px;
+        }
+
+        /* ========== SLIDER / CARRUSEL DE EXPERIENCIAS ========== */
+        .carousel {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #f0f0f0;
+        }
+
+        .slider-img {
+            height: 500px;
+            object-fit: contain;
+            background-color: #f5f5f5;
+        }
+
+        .carousel-caption {
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            border-radius: 0 0 20px 20px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 20px 30px;
+            text-align: left;
+        }
+
+        .carousel-caption h5 {
+            color: var(--color-dorado);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-caption p {
+            color: #fff;
+            font-size: 1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--color-dorado);
+            border: 2px solid #fff;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+
+        .carousel-indicators button.active {
+            background-color: var(--color-naranja);
+            transform: scale(1.2);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(61, 44, 46, 0.7);
+            border-radius: 50%;
+            padding: 25px;
+            background-size: 50%;
+            transition: all 0.3s;
+        }
+
+        .carousel-control-prev-icon:hover,
+        .carousel-control-next-icon:hover {
+            background-color: var(--color-dorado);
+        }
+
+        /* Responsive para el slider */
+        @media (max-width: 992px) {
+            .slider-img {
+                height: 350px;
+            }
+            .carousel-caption h5 {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slider-img {
+                height: 280px;
+            }
+            .carousel-caption {
+                padding: 15px 20px;
+            }
+            .carousel-caption h5 {
+                font-size: 1rem;
+            }
+            .carousel-caption p {
+                font-size: 0.85rem;
+            }
+            .carousel-control-prev-icon,
+            .carousel-control-next-icon {
+                padding: 18px;
+                background-size: 45%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .slider-img {
+                height: 220px;
+            }
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, var(--color-marron-oscuro) 0%, #2a1a14 100%);
+            color: #ccc;
+            padding: 40px 0 20px;
+        }
+        footer h5 {
+            color: var(--color-dorado);
+            font-weight: 700;
+        }
+        footer a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--color-dorado);
+        }
+        footer .social-icons a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #bbb;
+            transition: color 0.3s, transform 0.3s;
+        }
+        footer .social-icons a:hover {
+            color: var(--color-dorado);
+            transform: scale(1.2);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            .hero-section p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .img-placeholder {
+                height: 200px;
+            }
+            .img-contain {
+                height: 250px;
+            }
+            .img-mapa-ubicacion {
+                max-height: 350px;
+            }
+            .video-placeholder {
+                height: 200px;
+            }
+            .podcast-container {
+                padding: 15px;
+            }
+            .navbar .navbar-brand {
+                font-size: 1rem;
+                max-width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">
+                <i class="bi bi-globe-americas me-2"></i>Entre Tramas y Territorios
+            </a>
+            <!-- Botón offcanvas para móvil -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNav" aria-controls="offcanvasNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Offcanvas -->
+            <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNav" aria-labelledby="offcanvasNavLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavLabel">Explorar Secciones</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav ms-auto flex-wrap justify-content-end">
+                        <li class="nav-item"><a class="nav-link" href="#ubicacion"><i class="bi bi-geo-alt-fill me-1"></i>Quiénes Somos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#historia">Historia</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#caracteristicas">Características</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#diversidad-cultural">Diversidad Cultural</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#comunidad-afro">Afrodescendientes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#comunidad-indigena">Indígena</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#familias-migrantes">Mestiza</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#movilidad-humana">Movilidad Humana</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#podcast">🎙️ Podcast</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#diversidad-riqueza">Riqueza</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#relatos">Relatos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#experiencias">Experiencias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#anecdotas">Anécdotas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#danza">Danza</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <h1 class="mb-3">🌎 Blog Pedagógico Intercultural</h1>
+            <h2 class="mb-4 text-white">Entre Tramas y Territorios, Voces que Viven</h2>
+            <p class="mb-4">Cada persona tiene una historia que contar y una cultura que compartir. Este blog es un espacio para reconocer la diversidad, aprender desde el respeto y descubrir que nuestras diferencias nos unen, fortaleciendo una escuela más inclusiva, intercultural y llena de oportunidades para todos.</p>
+            <a href="#ubicacion" class="btn btn-hero">Explorar <i class="bi bi-arrow-down ms-2"></i></a>
+        </div>
+    </section>
+
+    <main class="container-fluid px-0">
+
+        <!-- ==================== 1. UBICACIÓN Y QUIÉNES SOMOS ==================== -->
+        <section id="ubicacion" class="section-block">
+            <div class="container">
+                <div class="row g-5">
+                    <!-- Bloque 1: Quiénes Somos -->
+                    <div class="col-lg-6">
+                        <h2 class="section-title">¿Quiénes somos?</h2>
+                        <p class="text-content mt-3">
+                            Entre Tramas y Territorios es un blog educativo creado en el marco de un proyecto de 
+                            investigación de la Maestría en Educación Inclusiva e Intercultural, desarrollado por Haidyth Contreras, psicóloga, y Yadys Palacios, docente. Este espacio nace con el propósito de promover el reconocimiento de la diversidad cultural, la inclusión y el diálogo intercultural en contextos de movilidad humana, compartiendo experiencias, saberes y recursos que fortalezcan una convivencia basada en el respeto, la empatía y la valoración de las diferentes culturas que enriquecen 
+                            nuestra comunidad educativa.
+                        </p>
+                    </div>
+                    <!-- Bloque 2: Ubicación Mutatá (Texto) -->
+                    <div class="col-lg-6">
+                        <h2 class="section-title">📍 Ubicación - Mutatá</h2>
+                        <p class="text-content mt-3">
+                            Mutatá es un municipio ubicado en la subregión del Urabá antioqueño, en el departamento de
+                            Antioquia, Colombia. Se encuentra estratégicamente situado en la cuenca del río Mutatá, rodeado
+                            de exuberantes montañas y una biodiversidad incomparable. Su posición geográfica lo convierte
+                            en un punto de encuentro de diversas culturas que han migrado y se han asentado en este
+                            territorio a lo largo de los años. Limita con los municipios de Chigorodó, Turbo y Dabeiba,
+                            siendo un corredor natural entre la serranía del Abibe y el río Atrato.
+                        </p>
+                        <p class="text-content">
+                            Con una altitud aproximada de 150 metros sobre el nivel del mar, Mutatá goza de un clima
+                            tropical húmedo que favorece la agricultura y la riqueza natural de la región.
+                        </p>
+                    </div>
+                </div>
+                <!-- Imagen de Mapa de Mutatá -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <img src="https://www.google.com/maps/vt/data=LLXzn9dVFCqA2RHLmxJpRe6fe-uH7rP2vwwrKPRjftEzNA6pu7peG0rTJrtbwQviy8g89-Jd_DUrdF686bCnz6dh8biNNhviuJa6TO0wy58MT29cuv-voZkJDP1ukLRL5cXtDLSc1YWgn9obCByhJNvdKr84VmVbcDTDil1JRTuz1wMf5ErkjqZs3InFuFsxs-9_8STDv3TWe0A9c706oogb4Cc_JbyHoawy5mz_KkBo466c4NB0X13DXwc_R3YuNva5-7Z9jOeVjTCcwoRBYfB_957fzt3-JJ82y-QjU48R"
+                        alt="Mapa de ubicación de Mutatá, Antioquia" class="img-mapa-ubicacion w-100"
+                        loading="lazy">
+                        <p class="text-muted mt-2 fst-italic text-center"><small>📍 Mapa de ubicación de Mutatá, Antioquia</small></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. HISTORIA DEL MUNICIPIO ==================== -->
+        <section id="historia" class="section-block">
+            <div class="container">
+                <div class="row align-items-center g-5 flex-lg-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSymwpDi_1RCEOa8CHUJvRJenKv-qF50Zg_xTIzPhCHZg&s=10"
+                        alt="Historia de Mutatá" class="img-placeholder"
+                        loading="lazy">
+                        <p class="text-muted mt-2 fst-italic text-center"><small>📜 Archivo histórico de Mutatá</small></p>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">📖 Historia del Municipio</h2>
+                        <p class="text-content mt-3">
+                            La historia de Mutatá se remonta a tiempos precolombinos, cuando el territorio era habitado
+                            por comunidades indígenas Emberá-Katío, quienes dejaron un legado cultural invaluable. Durante
+                            la época colonial, la región fue explorada por expediciones españolas que buscaban rutas hacia
+                            el mar Caribe. El municipio fue fundado oficialmente en el siglo XIX, consolidándose como un
+                            punto estratégico para el comercio y la agricultura en el Urabá antioqueño.
+                        </p>
+                        <p class="text-content">
+                            A lo largo del siglo XX, Mutatá experimentó una transformación significativa con la llegada de
+                            familias afrodescendientes y migrantes de otras regiones del país, quienes enriquecieron el
+                            tejido social y cultural del municipio. Hoy, Mutatá es un símbolo de resiliencia y diversidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. CARACTERÍSTICAS ==================== -->
+        <section id="caracteristicas" class="section-block">
+            <div class="container">
+                <h2 class="section-title text-center d-block mb-5">🌟 Características del Municipio</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card-custom">
+                            <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&q=80" class="card-img-top" alt="Naturaleza" loading="lazy">
+                            <div class="card-body">
+                                <h5 class="card-title">🌿 Naturaleza Exuberante</h5>
+                                <p class="card-text">Rodeado de montañas, ríos y una biodiversidad única, Mutatá es un paraíso natural ideal para el ecoturismo y la conexión con la tierra.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-custom">
+                            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&q=80" class="card-img-top" alt="Agricultura" loading="lazy">
+                            <div class="card-body">
+                                <h5 class="card-title">🌾 Tierra Agrícola</h5>
+                                <p class="card-text">Sus suelos fértiles permiten el cultivo de plátano, banano, cacao y frutas tropicales, siendo la agricultura el motor económico del municipio.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-custom">
+                            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&q=80" class="card-img-top" alt="Comunidad" loading="lazy">
+                            <div class="card-body">
+                                <h5 class="card-title">🤝 Gente Cálida</h5>
+                                <p class="card-text">La hospitalidad de los mutateños es legendaria. Quien llega a Mutatá encuentra siempre una sonrisa, un plato de comida y una historia que contar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. DIVERSIDAD CULTURAL ==================== -->
+        <section id="diversidad-cultural" class="section-block">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="img/diversidad.jpeg"
+                        alt="Diversidad Cultural" class="img-placeholder"
+                        loading="lazy">
+                        <p class="text-muted mt-2 fst-italic text-center"><small>🎭 Encuentro de culturas en Mutatá</small></p>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">🎨 Diversidad Cultural</h2>
+                        <p class="text-content mt-3">
+                            Mutatá es un mosaico cultural donde convergen las tradiciones de comunidades afrodescendientes,
+                            indígenas Emberá-Katío y familias migrantes provenientes de diversas regiones de Colombia y de Venezuela. Esta
+                            mezcla ha dado origen a una identidad cultural única, expresada en la música, la gastronomía,
+                            las fiestas y la vida cotidiana del municipio.
+                        </p>
+                        <p class="text-content">
+                            La diversidad no solo se celebra, sino que se vive día a día en las calles, las escuelas y los
+                            hogares, convirtiendo a Mutatá en un ejemplo de convivencia intercultural y respeto mutuo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. COMUNIDAD AFRODESCENDIENTE ==================== -->
+        <section id="comunidad-afro" class="section-block">
+            <div class="container">
+                <div class="row align-items-center g-5 flex-lg-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="img/afro.jpeg"
+                        alt="Comunidad Afrodescendiente" class="img-contain"
+                        loading="lazy">
+                        <p class="text-muted mt-2 fst-italic text-center"><small>🖤 Comunidad afrodescendiente de Mutatá</small></p>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">🖤 Comunidad Afrodescendiente</h2>
+                        <p class="text-content mt-3">
+                            La comunidad afrodescendiente hace parte de la riqueza cultural de Colombia. 
+                            Sus tradiciones, su música, su gastronomía, su lengua y su forma de comprender la vida han contribuido a construir nuestra identidad como país.
+                            Reconocer su historia es valorar la resistencia, la memoria y el legado de generaciones que han transformado la cultura colombiana. En nuestra escuela, aprender de la cultura afrodescendiente significa fortalecer el respeto por la diversidad y comprender que 
+                            todas las culturas enriquecen nuestra convivencia.
+                        </p>
+                        <p class="text-content">
+                            Esta comunidad ha sido fundamental en la construcción de la identidad mutateña, aportando
+                            tradiciones como el bunde, la chirimía y platillos típicos que hoy son orgullo del municipio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. COMUNIDAD INDÍGENA ==================== -->
+        <section id="comunidad-indigena" class="section-block">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="img/Indigenas.jpeg"
+                        alt="Comunidad Indígena Emberá" class="img-contain"
+                        loading="lazy">
+                        <p class="text-muted mt-2 fst-italic text-center"><small>🌿 Comunidad Indígena Emberá-Katío</small></p>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">🌿 Comunidad Indígena</h2>
+                        <p class="text-content mt-3">
+                            Los pueblos indígenas conservan saberes que han sido transmitidos de generación en generación. Su relación con la naturaleza, 
+                            el cuidado del territorio, las lenguas nativas y sus formas de organización representan un patrimonio invaluable para Colombia. 
+                            Conocer sus costumbres nos invita a valorar otras maneras de comprender el mundo y a reconocer que la diversidad cultural fortalece 
+                            la construcción de una sociedad más inclusiva y respetuosa.
+                        </p>
+                        <p class="text-content">
+                            En Mutatá, las comunidades indígenas mantienen vivas sus lenguas nativas, sus danzas
+                            ceremoniales y su organización social basada en cabildos, siendo un pilar de la diversidad
+                            cultural del municipio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. POBLACIÓN MESTIZA ==================== -->
+        <section id="familias-migrantes" class="section-block">
+            <div class="container">
+                <div class="row align-items-center g-5 flex-lg-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="img/Mestizos.jpeg"
+                        alt="Población Mestiza" class="img-contain"
+                        loading="lazy">
+                        <p class="text-muted mt-2 fst-italic text-center"><small>👨‍👩‍👧‍👦 Población mestiza en Mutatá</small></p>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">👨‍👩‍👧‍👦 Población Mestiza</h2>
+                        <p class="text-content mt-3">
+                            La población mestiza representa el encuentro de diferentes culturas que, a lo largo de la historia, 
+                            han construido gran parte de la identidad colombiana. En sus costumbres, expresiones, gastronomía y 
+                            tradiciones se reflejan múltiples influencias que hacen del país un territorio diverso. Reconocer esta 
+                            diversidad permite comprender que nuestras diferencias forman parte de una historia compartida que continúa construyéndose cada día.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. MOVILIDAD HUMANA ==================== -->
+        <section id="movilidad-humana" class="section-block">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="img/movilidad humana.jpeg"
+                        alt="Población Mestiza" class="img-contain"
+                        loading="lazy">
+                        <p class="text-muted mt-2 fst-italic text-center"><small>👨‍👩‍👧‍👦 Población mestiza en Mutatá</small></p>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">🌍 Movilidad Humana</h2>
+                        <p class="text-content mt-3">
+                            La movilidad humana es una realidad presente en muchas comunidades. 
+                            Detrás de cada persona que llega a un nuevo lugar existe una historia de vida, 
+                            sueños, desafíos y esperanza. En nuestra institución creemos que cada estudiante aporta 
+                            experiencias, conocimientos y costumbres que enriquecen el aprendizaje colectivo. Promover el respeto, 
+                            la empatía y la inclusión permite construir una escuela donde todos se sientan valorados, sin importar su lugar de origen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ==================== SECCIÓN PODCAST (DOS VIDEOS) ==================== -->
+<section id="podcast" class="section-block">
+    <div class="container">
+        <h2 class="section-title text-center d-block mb-4">🎙️ Podcast: Voces de Mutatá</h2>
+        <p class="text-content text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+            Te invitamos a escuchar y ver nuestro podcast donde compartimos historias, entrevistas y reflexiones 
+            sobre la riqueza cultural de Mutatá. Un espacio para dar voz a quienes construyen día a día 
+            nuestra identidad como comunidad diversa e intercultural.
+        </p>
+        
+        <div class="row g-4 justify-content-center">
+            <!-- Video 1 -->
+            <div class="col-lg-6">
+                <div class="podcast-card p-3 bg-white rounded-4 shadow-sm h-100">
+                    <!-- ⚠️ CAMBIA LA RUTA DEL VIDEO 1 AQUÍ ⚠️ -->
+                    <video class="video-podcast w-100 rounded-3 mb-3" controls poster="video/podcast1-poster.jpg">
+                        <source src="video/podcast.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de videos.
+                    </video>
+                    <div class="podcast-info">
+                        <h5 class="text-warning"><i class="bi bi-mic-fill me-2"></i>Episodio 1</h5>
+                        <h6 class="fw-bold">Entre Tramas y Territorios: El Inicio</h6>
+                        <p class="text-muted small mt-2">
+                            <i class="bi bi-clock me-2"></i>Duración: 8:34 minutos &nbsp;&nbsp;
+                            <i class="bi bi-calendar me-2"></i>Julio 2026
+                        </p>
+                        <p class="text-muted small">
+                            En este primer episodio, exploramos las voces que dan vida a nuestro blog. 
+                            Conocerás las historias detrás del proyecto y la importancia de la educación 
+                            intercultural en nuestra comunidad.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-warning text-dark me-2">#Educación</span>
+                            <span class="badge bg-warning text-dark me-2">#Cultura</span>
+                            <span class="badge bg-warning text-dark">#Mutatá</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="col-lg-6">
+                <div class="podcast-card p-3 bg-white rounded-4 shadow-sm h-100">
+                    <!-- ⚠️ CAMBIA LA RUTA DEL VIDEO 2 AQUÍ ⚠️ -->
+                    <video class="video-podcast w-100 rounded-3 mb-3" controls poster="video/podcast2-poster.jpg">
+                        <source src="video/podcast2.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de videos.
+                    </video>
+                    <div class="podcast-info">
+                        <h5 class="text-warning"><i class="bi bi-mic-fill me-2"></i>Episodio 2</h5>
+                        <h6 class="fw-bold">Mi camino mi historia</h6>
+                        <p class="text-muted small mt-2">
+                            <i class="bi bi-clock me-2"></i>Duración: 5:49 minutos &nbsp;&nbsp;
+                            <i class="bi bi-calendar me-2"></i>Agosto 2026
+                        </p>
+                        <p class="text-muted small">
+                            Hablamos con estudiantes y docentes sobre cómo la movilidad humana enriquece 
+                            la escuela. Descubrimos que cada viaje trae consigo una nueva oportunidad 
+                            para aprender y enseñar desde el corazón.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-warning text-dark me-2">#Inclusión</span>
+                            <span class="badge bg-warning text-dark me-2">#Migración</span>
+                            <span class="badge bg-warning text-dark">#AulaViva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        <!-- ==================== 9. DIVERSIDAD COMO RIQUEZA ==================== -->
+        <section id="diversidad-riqueza" class="section-block">
+            <div class="container text-center">
+                <h2 class="section-title d-block mb-4">💎 La Diversidad como Riqueza</h2>
+                <p class="text-content mb-4" style="max-width: 800px; margin: 0 auto;">
+                    En Mutatá, la diversidad no es solo una característica: es nuestra mayor riqueza. Cada cultura aporta
+                    colores, sabores, sonidos y saberes que, al unirse, crean una comunidad más fuerte, creativa y
+                    resiliente. Creemos que en la diferencia está la oportunidad de aprender, crecer y construir un futuro
+                    compartido donde todas las voces sean escuchadas y valoradas.
+                </p>
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700&q=80"
+                alt="Unión de culturas" class="img-fluid rounded-4 shadow-lg mt-3"
+                style="max-height: 400px;"
+                loading="lazy">
+                <p class="text-muted mt-2 fst-italic"><small>🤝 La unión hace la fuerza cultural</small></p>
+            </div>
+        </section>
+
+        <!-- ==================== 10. RELATOS ==================== -->
+        <section id="relatos" class="section-block">
+            <div class="container">
+                <h2 class="section-title text-center d-block mb-5">📝 Relatos de Nuestra Gente</h2>
+                <div class="accordion" id="accordionRelatos">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#relato1">
+                                🌊 Mi historia, un nuevo comienzo
+                            </button>
+                        </h2>
+                        <div id="relato1" class="accordion-collapse collapse show" data-bs-parent="#accordionRelatos">
+                            <div class="accordion-body">
+                                Mi nombre es Santiago y llegué a esta institución después de migrar con mi familia en busca
+                                de nuevas oportunidades. Al principio todo era diferente para mí: el colegio, los compañeros 
+                                y la forma en que se desarrollaban las clases. Sentía nervios porque no sabía si lograría adaptarme 
+                                o hacer nuevos amigos. Con el paso de los días, mis docentes y compañeros comenzaron a integrarme en las actividades, 
+                                escucharon mi historia y me hicieron sentir parte del grupo. También tuve la oportunidad de compartir algunas costumbres de mi lugar de 
+                                origen y descubrir que cada persona tiene algo valioso para enseñar. Hoy me siento feliz de pertenecer a esta comunidad educativa, porque comprendí que la inclusión 
+                                comienza cuando somos recibidos con respeto, empatía y la oportunidad de ser nosotros mismos.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#relato2">
+                                🥁 Aprender entre dos culturas
+                            </button>
+                        </h2>
+                        <div id="relato2" class="accordion-collapse collapse" data-bs-parent="#accordionRelatos">
+                            <div class="accordion-body">
+                               Mi nombre es Paula Andrea y cuando llegué a este colegio sentí que estaba entrando a un mundo 
+                               completamente diferente. Muchas expresiones que escuchaba no eran las mismas que utilizábamos 
+                               en mi lugar de origen y algunas costumbres de mis compañeros también eran nuevas para mí. En varias 
+                               ocasiones me sentí confundida porque no entendía algunos comentarios o la forma en que se relacionaban 
+                               entre ellos. Al principio pensé que tendría que cambiar para poder encajar, pero con el tiempo comprendí 
+                               que mi cultura también tenía un lugar en la escuela. Gracias al acompañamiento de mis docentes y a la disposición 
+                               de mis compañeros para conocer mi historia, comenzamos a compartir nuestras tradiciones, nuestras comidas y nuestras 
+                               formas de ver el mundo. Esa experiencia me enseñó que el choque cultural no tiene que convertirse en una barrera; por el contrario, 
+                               puede ser una oportunidad para aprender, respetar las diferencias y construir nuevas amistades sin dejar de sentir orgullo por nuestras raíces.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#relato3">
+                                🏔️ Un colegio, muchas historias
+                            </button>
+                        </h2>
+                        <div id="relato3" class="accordion-collapse collapse" data-bs-parent="#accordionRelatos">
+                            <div class="accordion-body">
+                                Cada mañana, al abrir las puertas de nuestra institución, también se abren las puertas 
+                                a un encuentro de culturas. Aquí convergen estudiantes afrodescendientes, indígenas, mestizos, 
+                                migrantes venezolanos y niños y niñas provenientes de diferentes municipios, cada uno con una historia, 
+                                unas costumbres y una forma particular de comprender el mundo. Aunque al principio las diferencias pueden generar 
+                                curiosidad o incertidumbre, con el tiempo se transforman en oportunidades para aprender y convivir. En las aulas compartimos 
+                                palabras, tradiciones, comidas, celebraciones y experiencias que enriquecen nuestra vida escolar. Hemos comprendido que ninguna cultura 
+                                es más importante que otra y que el verdadero aprendizaje ocurre cuando escuchamos, respetamos y valoramos la diversidad que nos rodea. 
+                                Hoy nuestra institución no solo es un lugar para aprender contenidos, sino también un espacio donde las historias se encuentran, las culturas 
+                                dialogan y la inclusión se construye cada día.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    
+        <!-- ==================== 11. EXPERIENCIAS SIGNIFICATIVAS ==================== -->
+        <section id="experiencias" class="section-block">
+            <div class="container">
+                <h2 class="section-title text-center d-block mb-4">✨ Experiencias Significativas</h2>
+                <p class="text-content text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+                    En nuestra institución, cada actividad se convierte en una oportunidad para aprender desde la diversidad. 
+                    A continuación, compartimos algunas imágenes de las experiencias más significativas que hemos vivido como 
+                    comunidad educativa, donde la interculturalidad, la inclusión y el respeto son los protagonistas.
+                </p>
+                
+                <!-- Slider / Carrusel de imágenes -->
+                <div id="carouselExperiencias" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+                    
+                    <!-- Indicadores -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselExperiencias" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Imagen 1"></button>
+                        <button type="button" data-bs-target="#carouselExperiencias" data-bs-slide-to="1" aria-label="Imagen 2"></button>
+                        <button type="button" data-bs-target="#carouselExperiencias" data-bs-slide-to="2" aria-label="Imagen 3"></button>
+                        <button type="button" data-bs-target="#carouselExperiencias" data-bs-slide-to="3" aria-label="Imagen 4"></button>
+                        <button type="button" data-bs-target="#carouselExperiencias" data-bs-slide-to="4" aria-label="Imagen 5"></button>
+                        <button type="button" data-bs-target="#carouselExperiencias" data-bs-slide-to="5" aria-label="Imagen 6"></button>
+                        <button type="button" data-bs-target="#carouselExperiencias" data-bs-slide-to="6" aria-label="Imagen 7"></button>
+                    </div>
+                    
+                    <!-- Imágenes del carrusel -->
+                    <div class="carousel-inner">
+                        <!-- Imagen 1 -->
+                        <div class="carousel-item active">
+                            <img src="img/exp1.jpeg" class="d-block w-100 slider-img" alt="Experiencia 1" loading="lazy">
+                            <div class="carousel-caption d-none d-md-block">
+                               
+                            </div>
+                        </div>
+                        
+                        <!-- Imagen 2 -->
+                        <div class="carousel-item">
+                            <img src="img/exp2.jpeg" class="d-block w-100 slider-img" alt="Experiencia 2" loading="lazy">
+                            <div class="carousel-caption d-none d-md-block">
+                                
+                            </div>
+                        </div>
+                        
+                        <!-- Imagen 3 -->
+                        <div class="carousel-item">
+                            <img src="img/exp3.jpeg" class="d-block w-100 slider-img" alt="Experiencia 3" loading="lazy">
+                            <div class="carousel-caption d-none d-md-block">
+                               
+                            </div>
+                        </div>
+                        
+                        <!-- Imagen 4 -->
+                        <div class="carousel-item">
+                            <img src="img/exp4.jpeg" class="d-block w-100 slider-img" alt="Experiencia 4" loading="lazy">
+                            <div class="carousel-caption d-none d-md-block">
+                                
+                            </div>
+                        </div>
+                        
+                        <!-- Imagen 5 -->
+                        <div class="carousel-item">
+                            <img src="img/exp5.jpeg" class="d-block w-100 slider-img" alt="Experiencia 5" loading="lazy">
+                            <div class="carousel-caption d-none d-md-block">
+                                
+                            </div>
+                        </div>
+                        
+                        <!-- Imagen 6 -->
+                        <div class="carousel-item">
+                            <img src="img/exp6.jpeg" class="d-block w-100 slider-img" alt="Experiencia 6" loading="lazy">
+                            <div class="carousel-caption d-none d-md-block">
+                                
+                            </div>
+                        </div>
+                        
+                        <!-- Imagen 7 -->
+                        <div class="carousel-item">
+                            <img src="img/exp7.jpeg" class="d-block w-100 slider-img" alt="Experiencia 7" loading="lazy">
+                            <div class="carousel-caption d-none d-md-block">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Controles anterior/siguiente -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExperiencias" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExperiencias" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    <!-- ==================== 13. DANZA ==================== -->
+<section id="danza" class="section-block">
+    <div class="container">
+        <h2 class="section-title text-center d-block mb-4">💃 Danza y Movimiento</h2>
+        <p class="text-content text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+            La danza es una de las expresiones culturales más vivas en Mutatá. A través del movimiento, 
+            las comunidades expresan su historia, sus creencias y su identidad. En nuestra institución, 
+            la danza se ha convertido en un puente que une a estudiantes de diferentes orígenes, 
+            permitiéndoles conocer y apropiarse de tradiciones como el currulao, la cumbia, el mapalé 
+            y las danzas tradicionales del pacífico colombiano.
+        </p>
+        <p class="text-content text-center mb-5" style="max-width: 800px; margin: 0 auto;">
+            Cada año, el grupo de danza de la escuela prepara presentaciones que reflejan la diversidad 
+            cultural del municipio, demostrando que el arte no tiene fronteras y que a través del baile 
+            podemos comunicarnos sin necesidad de palabras.
+        </p>
+        
+        <!-- Videos de danza -->
+        <div class="row g-4">
+            <!-- Video 1 -->
+            <div class="col-lg-6">
+                <div class="video-danza-container">
+                    <h5 class="video-danza-title"><i class="bi bi-film me-2"></i>Danza Tradicional 1</h5>
+                    <!-- ⚠️ CAMBIA LA RUTA POR TU PRIMER VIDEO ⚠️ -->
+                    <video class="video-danza" controls playsinline>
+                        <source src="video/danza1.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de videos.
+                    </video>
+                    <p class="text-muted mt-2 fst-italic text-center"><small>Presentación de danza tradicional - Mutatá</small></p>
+                </div>
+            </div>
+            
+            <!-- Video 2 -->
+            <div class="col-lg-6">
+                <div class="video-danza-container">
+                    <h5 class="video-danza-title"><i class="bi bi-film me-2"></i>Danza Tradicional 2</h5>
+                    <!-- ⚠️ CAMBIA LA RUTA POR TU SEGUNDO VIDEO ⚠️ -->
+                    <video class="video-danza" controls playsinline>
+                        <source src="video/danza2.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de videos.
+                    </video>
+                    <p class="text-muted mt-2 fst-italic text-center"><small>Presentación de danza tradicional - Mutatá</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5>🌎 Entre Tramas y Territorios</h5>
+                    <p>Blog dedicado a celebrar y preservar la riqueza cultural del municipio de Mutatá, Antioquia. Un espacio para todas las voces de nuestra tierra.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>🔗 Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#ubicacion">📍 Quiénes Somos</a></li>
+                        <li><a href="#historia">📖 Historia</a></li>
+                        <li><a href="#diversidad-cultural">🎨 Diversidad Cultural</a></li>
+                        <li><a href="#podcast">🎙️ Podcast</a></li>
+                        <li><a href="#relatos">📝 Relatos</a></li>
+                        <li><a href="#anecdotas">😂 Anécdotas</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>📱 Síguenos</h5>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                    <p class="mt-3"><i class="bi bi-envelope me-2"></i>contacto@entretramasyterritorios.com</p>
+                </div>
+            </div>
+            <hr class="my-3" style="border-color: rgba(255,255,255,0.2);">
+            <p class="text-center mb-0">&copy; 2026 Blog Pedagógico Intercultural - Entre Tramas y Territorios. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN VOLVER ARRIBA ==================== -->
+    <button id="btnVolverArriba" class="btn-volver-arriba" title="Volver arriba" aria-label="Volver al inicio">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- ==================== BOOTSTRAP JS BUNDLE (CDN) ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ==================== JAVASCRIPT PERSONALIZADO ==================== -->
+    <script>
+        // ========== BOTÓN VOLVER ARRIBA ==========
+        const btnVolverArriba = document.getElementById('btnVolverArriba');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                btnVolverArriba.classList.add('visible');
+            } else {
+                btnVolverArriba.classList.remove('visible');
+            }
+        });
+
+        btnVolverArriba.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ========== CERRAR OFFCANVAS AL HACER CLIC ==========
+        const navLinks = document.querySelectorAll('#offcanvasNav .nav-link');
+        const offcanvasElement = document.getElementById('offcanvasNav');
+        const offcanvasInstance = new bootstrap.Offcanvas(offcanvasElement);
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) {
+                    offcanvasInstance.hide();
+                }
+            });
+        });
+
+        // ========== SCROLLSPY MANUAL ==========
+        const sections = document.querySelectorAll('section[id]');
+        const allNavLinks = document.querySelectorAll('.navbar .nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            allNavLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+            if (window.scrollY < 200) {
+                allNavLinks.forEach(link => link.classList.remove('active'));
+            }
+        });
+    </script>
+
+</body>
+</html>
